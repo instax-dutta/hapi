@@ -132,11 +132,14 @@ systemd timer calls the same script at an offset every six hours, so one
 scheduler failing does not stop the refresh. The lock makes an overlapping
 trigger a no-op rather than two crawls against the Hub.
 
-`refresh:server` checks that the token is still accepted, refuses an empty
-discovery, builds into staging, validates the result and switches the symlink
-only after every gate passes. It hashes the raw crawl together with the source;
-when neither changed, it skips the rebuild entirely. A rejected token or a
-broken Hub answer stops the run before the last good dataset is touched. The
+`refresh:server` checks that the token is still accepted (with retries on a
+transient failure). A missing or rejected token does not stop the run: it
+warns and crawls anonymously, leaning on the card cache, and the coverage
+guard still refuses to publish a shrunken dataset. An empty discovery stops
+the run before the last good dataset is touched. The build goes into staging,
+is validated, and the symlink switches only after every gate passes. It hashes
+the raw crawl together with the source; when neither changed, it skips the
+rebuild entirely. The
 GitHub Actions workflow `monitor.yml` checks the public API every two hours and
 opens an issue when the published dataset is more than six hours old. A
 `HEARTBEAT_URL` repository secret makes a schedule that stops running entirely

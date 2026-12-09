@@ -252,7 +252,8 @@ bumps `PARSER_VERSION` and the cached markdown is re-parsed locally, with no
 network round trip.
 
 `npm run refresh:server` is the automated form on a self-hosted deployment. It
-rejects an expired Hugging Face token before touching any file, refuses an
+preflights the Hugging Face token with retries and, if the token is dead,
+warns and crawls anonymously instead of freezing the dataset. It refuses an
 empty discovery, skips the rebuild when nothing changed, and publishes by
 switching one symlink after every gate passes. A GitHub Actions workflow runs
 the full verify on every pull request and checks the public API every two

@@ -19,8 +19,9 @@ request.
   `dist/stats.json`. It publishes two scopes: the reach (every model the
   tag-and-name index found) and the indexed artifacts the directory published
 - `publish.ts` - upload the dataset objects to the configured store
-- `refresh-server.mjs` - the self-hosted refresh: reject a dead token, crawl,
-  skip an unchanged build, build into staging and swap the published symlink
+- `refresh-server.mjs` - the self-hosted refresh: preflight the token with
+  retries, fall back to an anonymous crawl when it is dead, skip an unchanged
+  build, build into staging and swap the published symlink
 - `refresh-cron.sh` - the single scheduled entry point: reads the token and
   takes the lock for both cron and the systemd timer
 - `publish-local.mjs` - switch `data/current` to a finished build and keep one
@@ -37,8 +38,8 @@ request.
 - `lib/incremental.ts` - the card cache decision: fetch, reuse or re-parse
 - `lib/discovery.ts` - refuse an empty discovery before it can overwrite a
   good `raw.json`
-- `lib/hf-auth.ts` - the authenticated Hub endpoint used to reject a dead
-  token before a crawl starts
+- `lib/hf-auth.ts` - the authenticated Hub endpoint and the token-versus-
+  anonymous decision made before a crawl starts
 - `lib/publish-local.ts` - the atomic symlink switch and version pruning
 - `lib/refresh-state.ts` - the source signature that decides whether a rebuild
   is needed
@@ -57,6 +58,10 @@ request.
   leave the API on month-old data
 - Discovery that finds no models fails before `raw.json` is written, so the
   last good raw file survives a bad run
+- A missing or rejected token warns and crawls anonymously instead of aborting.
+  A warm refresh mostly reuses cached cards, and the coverage guard still
+  refuses to publish a dataset that shrank. Serving frozen data because a
+  credential lapsed is the worse failure
 - A repo whose `sha` has not changed reuses its cached parse. Only changed or
   new READMEs are fetched
 - A parser change bumps `PARSER_VERSION` and the cached markdown is re-parsed

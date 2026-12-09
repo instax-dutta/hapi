@@ -93,7 +93,7 @@ jobs:
               '' \
               "Run: $RUN_URL" \
               '' \
-              'On the server, check `data/refresh.log`, then `systemctl status hapi`. An expired HF_TOKEN is the usual cause: the refresh now refuses an expired token instead of publishing an empty index.' \
+              'On the server, check `data/refresh.log`, then `systemctl status hapi`. An expired HF_TOKEN is the usual cause: the refresh warns and crawls anonymously, so a stale dataset here means even that failed - check the Hub answers at all, and rotate the token in `~/.config/hapi/hf_token`.' \
               '' \
               'This issue closes itself on the next successful check.')"
 

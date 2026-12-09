@@ -86,6 +86,7 @@ if (ci && monitor && dependabot) {
 for (const marker of [
   "HF_TOKEN",
   "Hugging Face rejected HF_TOKEN",
+  "Continuing without a token",
   '"crawl"',
   '"build"',
   '"stats"',
