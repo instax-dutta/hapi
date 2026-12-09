@@ -177,7 +177,7 @@ const document = {
       "",
       "Every response is CORS-open. There is no key, no account and no signup.",
       "",
-      "The public deployment allows 600 requests per minute per client address.",
+      "The Node server rate-limits by default to 600 requests per minute per client address.",
       "A refused request answers `429` with the standard error envelope, the",
       "code `rate_limited` and a `Retry-After` header. Responses over one",
       "kilobyte are served gzipped when the client asks for it.",
@@ -191,7 +191,7 @@ const document = {
     ].join("\n"),
     license: { name: "MIT" },
   },
-  servers: [{ url: "https://hapi.thevinod.lol", description: "Production" }],
+  servers: [{ url: "/", description: "The host serving this document" }],
   tags: [
     { name: "meta", description: "Service, health, dataset metadata, summary and facets." },
     { name: "models", description: "Origins: the canonical upstream models." },

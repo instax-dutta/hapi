@@ -26,7 +26,7 @@ version stays under `data/versions/` as an immediate rollback. Point the
 service at the symlink:
 
 ```ini
-Environment=HAPI_DATA_DIR=/home/tejes/work/hapi/data/current
+Environment=HAPI_DATA_DIR=/srv/hapi/work/data/current
 ```
 
 ## 2. The server
@@ -60,6 +60,13 @@ The process adds the transport concerns the handler does not carry:
 
 ## 3. A systemd unit
 
+Create a dedicated user and checkout first, then give the user ownership of it:
+
+```bash
+sudo useradd --system --create-home --home-dir /srv/hapi hapi
+sudo -u hapi git clone https://github.com/instax-dutta/hapi /srv/hapi/work
+```
+
 ```ini
 [Unit]
 Description=hapi - the Heretic API
@@ -67,11 +74,11 @@ After=network.target
 
 [Service]
 Type=simple
-User=tejes
-WorkingDirectory=/home/tejes/work/hapi
+User=hapi
+WorkingDirectory=/srv/hapi/work
 Environment=HAPI_HOST=0.0.0.0
 Environment=HAPI_PORT=8787
-Environment=HAPI_DATA_DIR=/home/tejes/work/hapi/dist
+Environment=HAPI_DATA_DIR=/srv/hapi/work/data/current
 ExecStart=/usr/bin/node src/server-node.ts
 Restart=always
 RestartSec=5
@@ -89,7 +96,7 @@ sudo systemctl enable --now hapi
 ```nginx
 server {
     listen 443 ssl http2;
-    server_name hapi.thevinod.lol;
+    server_name api.example.com; # replace with your domain
 
     location / {
         proxy_pass http://127.0.0.1:8787;
@@ -110,7 +117,7 @@ The origin is one Node process, and the network path to it is the slowest part
 of a request. If the host is behind Cloudflare, let the edge cache the public
 reads. In the dashboard, **Caching** then **Cache Rules**, create a rule:
 
-- When incoming requests match: `(http.host eq "hapi.thevinod.lol")`
+- When incoming requests match: `(http.host eq "api.example.com")` (your domain)
 - Then: **Eligible for cache**
 - Edge TTL: **Use cache-control header if present**
 - Browser TTL: **Respect origin**
@@ -123,7 +130,7 @@ every request crosses the tunnel to the origin.
 ## 6. The schedule
 
 ```cron
-17 */2 * * * /home/tejes/work/hapi/scripts/refresh-cron.sh >> /home/tejes/work/hapi/data/refresh.log 2>&1
+17 */2 * * * /srv/hapi/work/scripts/refresh-cron.sh >> /srv/hapi/work/data/refresh.log 2>&1
 ```
 
 `refresh-cron.sh` is the single scheduled entry point: it reads the token,
@@ -139,9 +146,9 @@ guard still refuses to publish a shrunken dataset. An empty discovery stops
 the run before the last good dataset is touched. The build goes into staging,
 is validated, and the symlink switches only after every gate passes. It hashes
 the raw crawl together with the source; when neither changed, it skips the
-rebuild entirely. The
-GitHub Actions workflow `monitor.yml` checks the public API every two hours and
-opens an issue when the published dataset is more than six hours old. A
+rebuild entirely. Once a public host is configured, the GitHub Actions
+workflow `monitor.yml` can be dispatched to check it and opens an issue when
+the published dataset is more than six hours old. A
 `HEARTBEAT_URL` repository secret makes a schedule that stops running entirely
 report itself to an external monitor.
 

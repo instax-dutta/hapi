@@ -4,7 +4,7 @@ import handler from "../../src/index.ts";
 import { fixtureStore } from "../helpers/fixtures.ts";
 
 function call(path: string, init: RequestInit = {}) {
-  const request = new Request(`https://hapi.thevinod.lol${path}`, init);
+  const request = new Request(`http://127.0.0.1:8787${path}`, init);
   return handler.fetch(request, { HAPI_STORE: fixtureStore() }, undefined);
 }
 

@@ -82,8 +82,8 @@ Point the domain at the Worker. In the Cloudflare dashboard, under
 **Workers and Pages**, open the `hapi` worker, then **Settings** and
 **Triggers and Bindings** to add a custom domain.
 
-`hapi.thevinod.lol` is a subdomain of `thevinod.lol`. The zone is on Cloudflare,
-so the record is a Worker route rather than a DNS `A` record.
+Give the API its own hostname on a zone you control. If that zone is on
+Cloudflare, the record is a Worker route rather than a DNS `A` record.
 
 ## 5. The cache
 
@@ -126,7 +126,7 @@ month and removes both limits.
 Run the pipeline on a timer. On the author's own server:
 
 ```cron
-17 */2 * * * cd /home/tejes/work/hapi && npm run refresh >> data/refresh.log 2>&1
+17 */2 * * * cd /srv/hapi/work && npm run refresh >> data/refresh.log 2>&1
 ```
 
 Every two hours is enough. The crawl is incremental, so a run that finds no

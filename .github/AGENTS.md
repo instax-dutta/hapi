@@ -9,8 +9,8 @@ The dataset itself is refreshed on the self-hosted server by
 ## Ownership
 
 - `workflows/ci.yml` - the full `npm run verify` on push and pull request
-- `workflows/monitor.yml` - the scheduled check that the public API is fresh,
-  answering and using the standard error envelope
+- `workflows/monitor.yml` - the on-demand check that the public API is fresh,
+  answering and using the standard error envelope (unscheduled while unhosted)
 - `dependabot.yml` - weekly npm and action updates, grouped to minor and patch
 
 ## Local Contracts

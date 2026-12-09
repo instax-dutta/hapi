@@ -63,7 +63,10 @@ if (ci && monitor && dependabot) {
   assert(/npm ci/.test(ciText), "CI does not install the locked dependencies");
   assert(/npm run verify/.test(ciText), "CI does not run the full verification");
 
-  assert(monitorTriggers.includes("schedule"), "the live monitor has no schedule");
+  assert(
+    !monitorTriggers.includes("schedule"),
+    "the monitor is scheduled while unhosted; every run would only fail",
+  );
   assert(monitorTriggers.includes("workflow_dispatch"), "the live monitor cannot be run by hand");
   assert(/v1\/health/.test(monitorText), "the monitor does not ask the live API for its health");
   assert(

@@ -21,7 +21,8 @@ const data = join(root, "data");
 const staging = join(data, "staging");
 const current = join(data, "current");
 const signaturePath = join(data, "last-signature");
-const live = process.env.HAPI_LIVE_URL ?? "https://hapi.thevinod.lol";
+const live =
+  process.env.HAPI_LIVE_URL ?? `http://127.0.0.1:${process.env.HAPI_PORT ?? "8787"}`;
 
 function fail(message) {
   console.error(`REFRESH FAILED: ${message}`);

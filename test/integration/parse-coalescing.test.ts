@@ -30,7 +30,7 @@ test("concurrent parses of one repo share a single Hub fetch", async () => {
   }) as typeof fetch;
 
   try {
-    const url = `https://hapi.thevinod.lol/v1/parse?repo=${repo}`;
+    const url = `http://127.0.0.1:8787/v1/parse?repo=${repo}`;
     const [first, second] = await Promise.all([
       handler.fetch(new Request(url), { HAPI_STORE: fixtureStore() }, undefined),
       handler.fetch(new Request(url), { HAPI_STORE: fixtureStore() }, undefined),

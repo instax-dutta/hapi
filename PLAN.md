@@ -1,6 +1,6 @@
 # Plan: hapi - the Heretic API
 
-The design record for `hapi.thevinod.lol`. This file states the contract that
+The design record for the public deployment. This file states the contract that
 the code implements. When the code and this file disagree, one of them is a bug.
 
 ## 1. What this is
@@ -172,7 +172,7 @@ Error envelope, always the same shape:
     "status": 404,
     "code": "not_found",
     "message": "No recipe matches that id.",
-    "docs": "https://hapi.thevinod.lol/v1/openapi.json"
+    "docs": "https://github.com/instax-dutta/hapi/blob/main/docs/openapi.json"
   }
 }
 ```
@@ -198,7 +198,7 @@ Every list response carries an `ETag`. A conditional request with
 ## 4. Architecture
 
 ```
-crawl (offline, pelican)          build (offline)             publish
+crawl (offline, scheduled)        build (offline)             publish
   HF Hub listing + READMEs   ->   raw.json -> snapshot.json  ->  R2 objects
                                    -> dataset shards
   HF Hub listing (stats)    ->   stats.json, creators.json  ->  R2 objects

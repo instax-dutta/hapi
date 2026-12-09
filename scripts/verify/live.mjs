@@ -2,7 +2,7 @@
 /**
  * The live URL check.
  *
- *   node scripts/verify/live.mjs https://hapi.thevinod.lol
+ *   node scripts/verify/live.mjs https://your-host.example
  *
  * It exercises the API the way a client on the internet does, over the public
  * URL, and proves the properties a consumer depends on:

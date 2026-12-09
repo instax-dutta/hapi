@@ -11,7 +11,7 @@ import {
 import type { DatasetStore } from "../../src/lib/store.ts";
 
 function call(path: string, store: DatasetStore = fixtureStore(), init: RequestInit = {}) {
-  const request = new Request(`https://hapi.thevinod.lol${path}`, init);
+  const request = new Request(`http://127.0.0.1:8787${path}`, init);
   return handler.fetch(request, { HAPI_STORE: store }, undefined);
 }
 

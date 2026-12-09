@@ -3,6 +3,11 @@
 A public, free, read-only JSON API for the Heretic (abliterated) model ecosystem
 on Hugging Face.
 
+> **Status: offline.** There is no publicly hosted endpoint right now, and we
+> are looking for a host for the public deployment. Until a host is found, run
+> it yourself with the instructions below - it runs anywhere Node 22 runs, with
+> no key, account or signup, and every response stays CORS-open.
+
 It merges the two backends of the author's own projects into one surface:
 
 - **[heretic-live-agent](https://github.com/instax-dutta/heretic-live-agent)** - live
@@ -13,11 +18,12 @@ It merges the two backends of the author's own projects into one surface:
   ablation recipe grouping, metric inheritance, KL and refusal scoring, Pareto
   frontiers, best picks, filtering and ranking
 
-No key. No account. No signup. Every response is CORS-open. The public
-deployment allows 600 requests per minute per client address.
+No key. No account. No signup. Every response is CORS-open. The Node server
+rate-limits by default to 600 requests per minute per client address
+(`HAPI_RATE_LIMIT`).
 
 ```
-https://hapi.thevinod.lol/v1/models?family=gemma-3&sort=kl&perPage=25
+http://127.0.0.1:8787/v1/models?family=gemma-3&sort=kl&perPage=25
 ```
 
 ## The three entity levels
@@ -187,7 +193,7 @@ Errors always have the same shape:
     "status": 404,
     "code": "not_found",
     "message": "No recipe matches the id \"rcp_nope\".",
-    "docs": "https://hapi.thevinod.lol/v1/openapi.json"
+    "docs": "https://github.com/instax-dutta/hapi/blob/main/docs/openapi.json"
   }
 }
 ```
@@ -256,8 +262,8 @@ preflights the Hugging Face token with retries and, if the token is dead,
 warns and crawls anonymously instead of freezing the dataset. It refuses an
 empty discovery, skips the rebuild when nothing changed, and publishes by
 switching one symlink after every gate passes. A GitHub Actions workflow runs
-the full verify on every pull request and checks the public API every two
-hours, opening an issue when it goes stale. See [docs/node.md](docs/node.md)
+the full verify on every pull request and, once a public host is configured,
+can check it on demand and opens an issue when it goes stale. See [docs/node.md](docs/node.md)
 for the cron entry, the atomic publication layout and the required secret.
 
 ## Hosting
