@@ -46,6 +46,12 @@ command that produced it.
   p95 267 ms. A second process served the same published symlink, which is the
   horizontal-scaling path. Rolling the symlink back and forward was visible to
   the API within 20 to 60 seconds in both directions
+- The Hub token on the server died on 2026-11-28 and the dataset froze; the
+  freshness monitor detected it (issue #4) and every scheduled run failed until
+  the refresh learned to retry the auth check and fall back to an anonymous
+  crawl. The next scheduled refresh then published 1232 models and 7643
+  artifacts with 0 fetch errors, the live API reported the new version, and
+  the monitor closed the issue on its next run
 
 The full corpus needs a Hugging Face token for the crawl. The token is a
 secret and never reaches the repository, the dataset or the API.
